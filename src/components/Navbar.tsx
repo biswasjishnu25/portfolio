@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import type { Profile } from '../data/portfolio';
 
 const LINKS = [
   ['#top', 'Home'],
@@ -9,7 +8,7 @@ const LINKS = [
   ['#contact', 'Contact'],
 ];
 
-export default function Navbar({ profile, onSwitch }: { profile: Profile; onSwitch: () => void }) {
+export default function Navbar() {
   const [solid, setSolid] = useState(false);
   useEffect(() => {
     const on = () => setSolid(window.scrollY > 40);
@@ -29,10 +28,6 @@ export default function Navbar({ profile, onSwitch }: { profile: Profile; onSwit
           </a>
         ))}
       </nav>
-      <button className="who" onClick={onSwitch} aria-label={`Watching as ${profile.name}. Switch profile`}>
-        <span className="mini" style={{ background: profile.color }} aria-hidden="true" />
-        <span className="who-name">{profile.name}</span>
-      </button>
     </header>
   );
 }

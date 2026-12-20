@@ -1,17 +1,16 @@
 import { useMemo, useRef, type MouseEvent } from 'react';
-import { originals, person, seasons, type Original, type Profile } from '../data/portfolio';
+import { originals, person, seasons, type Original } from '../data/portfolio';
 import { contourField } from '../lib/util';
 import { useFinePointer, useReducedMotion } from '../hooks/useReducedMotion';
 
 interface Props {
-  profile: Profile;
   featured: Original;
   onPlay: () => void;
   onMore: () => void;
   onFeatured: () => void;
 }
 
-export default function Hero({ profile, featured, onPlay, onMore, onFeatured }: Props) {
+export default function Hero({ featured, onPlay, onMore, onFeatured }: Props) {
   const topo = useMemo(() => contourField(1400, 800, 11, 9), []);
   const art = useRef<HTMLDivElement>(null);
   const fine = useFinePointer();
@@ -67,7 +66,7 @@ export default function Hero({ profile, featured, onPlay, onMore, onFeatured }: 
           </button>
         </div>
         <button className="featured" onClick={onFeatured}>
-          <span className="fl">Picked for {profile.name.toLowerCase()}</span>
+          <span className="fl">Featured project</span>
           <span className="ft">{featured.title}</span>
           <span className="fs">{featured.logline}</span>
         </button>
