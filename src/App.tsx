@@ -1,8 +1,6 @@
 import { useState, type ReactElement } from 'react';
-import { originals, profiles, type Original, type ProfileId, type SectionId } from './data/portfolio';
-import { useStored } from './hooks/useStored';
+import { originals, profiles, type Original, type SectionId } from './data/portfolio';
 import Intro from './components/Intro';
-import ProfileSelect from './components/ProfileSelect';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Reel from './components/Reel';
@@ -14,24 +12,21 @@ import Contact from './components/Contact';
 import ProjectModal from './components/ProjectModal';
 import AboutModal from './components/AboutModal';
 
-type Stage = 'intro' | 'profiles' | 'home';
+type Stage = 'intro' | 'home';
 
 export default function App() {
   const [stage, setStage] = useState<Stage>('intro');
-  const [profileId, setProfileId] = useStored<ProfileId>('jts-profile', 'recruiter');
   const [reel, setReel] = useState(false);
   const [about, setAbout] = useState(false);
   const [project, setProject] = useState<Original | null>(null);
 
-  const profile = profiles.find((p) => p.id === profileId) ?? profiles[0];
+  // One fixed layout (the recruiter order: roles and results first).
+  const profile = profiles[0];
 
-  if (stage === 'intro') return <Intro onDone={() => setStage('profiles')} />;
-  if (stage === 'profiles')
+  if (stage === 'intro')
     return (
-      <ProfileSelect
-        current={profileId}
-        onPick={(id) => {
-          setProfileId(id);
+      <Intro
+        onDone={() => {
           setStage('home');
           window.scrollTo(0, 0);
         }}
@@ -49,9 +44,9 @@ export default function App() {
   return (
     <>
       <div className="grain" aria-hidden="true" />
-      <Navbar profile={profile} onSwitch={() => setStage('profiles')} />
+      <Navbar />
       <main>
-        <Hero profile={profile} featured={featured} onPlay={() => setReel(true)} onMore={() => setAbout(true)} onFeatured={() => setProject(featured)} />
+        <Hero featured={featured} onPlay={() => setReel(true)} onMore={() => setAbout(true)} onFeatured={() => setProject(featured)} />
         {profile.order.map((id) => sections[id])}
         <Contact />
       </main>
