@@ -67,7 +67,7 @@ export default function App() {
     return (
       <>
         <div className="grain" aria-hidden="true" />
-        <Navbar />
+        <Navbar contact />
         <main className="contact-page">
           <a className="back" href="#top">
             ← Back to home

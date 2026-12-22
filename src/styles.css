@@ -73,6 +73,10 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.05; }
 .nav nav { display: flex; gap: 4px 22px; flex-wrap: wrap; font-size: 15px; font-weight: 600; }
 .nav nav a { text-decoration: none; color: #d6dce0; padding: 6px 0; }
 .nav nav a:hover { color: #fff; }
+.nav nav a { position: relative; transition: color 0.2s; }
+.nav nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 2px; background: var(--cyan); transform: scaleX(0); transition: transform 0.25s ease; }
+.nav nav a.active { color: #fff; }
+.nav nav a.active::after { transform: scaleX(1); }
 
 /* ---------- Hero ---------- */
 .hero { position: relative; min-height: min(100svh, 900px); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: end; padding: 120px var(--pad) clamp(48px, 7vw, 96px); overflow: hidden; isolation: isolate; }
