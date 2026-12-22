@@ -1,9 +1,9 @@
 import { useCallback, useState, type KeyboardEvent } from 'react';
 import { seasons } from '../data/portfolio';
 import { dateRange } from '../lib/util';
-import Globe from './Globe';
+import JourneyMap from './JourneyMap';
 
-/** My journey as seasons and episodes, with the route traced on a globe. */
+/** My journey as seasons and episodes, with the route traced on a satellite map. */
 export default function Seasons() {
   const [active, setActive] = useState(seasons.length - 1);
   const [open, setOpen] = useState<string | null>(null);
@@ -83,7 +83,7 @@ export default function Seasons() {
             })}
           </ol>
         </div>
-        <Globe active={active} onPick={pick} />
+        <JourneyMap active={active} onPick={pick} />
       </div>
     </section>
   );

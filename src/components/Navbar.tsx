@@ -5,7 +5,7 @@ const LINKS = [
   ['#seasons', 'Seasons'],
   ['#originals', 'Originals'],
   ['#skills', 'Skills'],
-  ['#contact', 'Contact'],
+  ['#/contact', 'Contact'],
 ];
 
 export default function Navbar() {
