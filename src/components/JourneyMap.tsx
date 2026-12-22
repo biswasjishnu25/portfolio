@@ -28,6 +28,7 @@ export default function JourneyMap({ active, onPick }: Props) {
   const markers = useRef<L.Marker[]>([]);
   const route = useRef<L.Polyline | null>(null);
   const reduced = useReducedMotion();
+  const first = useRef(true);
   const [wheelOn, setWheelOn] = useState(false);
   const pick = useRef(onPick);
   pick.current = onPick;
@@ -35,6 +36,7 @@ export default function JourneyMap({ active, onPick }: Props) {
   // create the map once
   useEffect(() => {
     if (!box.current) return;
+    first.current = true; // open on the full route; flying to a city only happens after a pick
     const m = L.map(box.current, { zoomControl: true, scrollWheelZoom: false, attributionControl: true, minZoom: 3, maxZoom: 17 });
     map.current = m;
 
@@ -82,6 +84,10 @@ export default function JourneyMap({ active, onPick }: Props) {
     if (!m) return;
     route.current?.setLatLngs(pts.slice(0, active + 1));
     markers.current.forEach((mk, i) => mk.setIcon(pin(i, i === active, i <= active)).setZIndexOffset(i === active ? 1000 : 0));
+    if (first.current) {
+      first.current = false;
+      return;
+    }
     const s = seasons[active];
     if (reduced) m.setView([s.lat, s.lon], 7, { animate: false });
     else m.flyTo([s.lat, s.lon], 7, { duration: 1.1 });
